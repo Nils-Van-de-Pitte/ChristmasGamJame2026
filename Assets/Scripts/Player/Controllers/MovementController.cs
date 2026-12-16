@@ -10,7 +10,7 @@ namespace Player.Controllers
         
         [Header("Movement Settings")]
         [SerializeField] [Min(0)] private float moveSpeed = 9f;
-        [SerializeField] [Min(0)] private float jumpForce = 5f;
+        [SerializeField] [Min(0)] private float jumpForce = 10f;
         [Header("Layers")]
         [SerializeField] private LayerMask groundLayer;
         
@@ -40,7 +40,6 @@ namespace Player.Controllers
         {
             if (other.gameObject.layer != LayerMask.NameToLayer(groundLayer.ToString())) return;
             _isGrounded = true;
-            
         }
 
         private void Jump()
