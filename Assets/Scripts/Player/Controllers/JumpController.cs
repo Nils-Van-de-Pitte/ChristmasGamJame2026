@@ -10,8 +10,10 @@ namespace Player.Controllers
         private const string GroundLayerNotSetMessage = "Ground Layer must be set";
         
         [Header("Jump Settings")]
+        [Tooltip("How much force per second to jump")]
         [SerializeField] [Min(0)] private float jumpForce = 10f;
         [Header("Layers")]
+        [Tooltip("Layer used to detect what the ground is")]
         [SerializeField] private LayerMask groundLayer;
         
         private Rigidbody2D _rb;
@@ -35,9 +37,15 @@ namespace Player.Controllers
         {
             if (other.gameObject.layer != LayerMask.NameToLayer(groundLayer.ToString())) return;
             Debug.Log("Ground hit");
-            _currentAmountOfJumps = 0;
+            // Reset the jump amount when hitting a collider with the ground layer
+            _currentAmountOfJumps = 0; 
         }
-
+        
+        /// <summary>
+        /// Launch the player object in the air by the amount of the jumpForce.
+        /// This will also keep track of the amount of jump the player has done with a max of 2 before hitting the ground.
+        /// </summary>
+        /// <remarks>The amount of jumps can be set using the MaxAmountOfJumps constant. Default is set to 2</remarks>
         private void Jump()
         {
             if (_currentAmountOfJumps >= MaxAmountOfJumps) return;
