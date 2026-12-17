@@ -27,6 +27,7 @@ namespace Player.Controllers
         private void Start()
         {
             _isGrounded = true;
+            _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
 
         private void Update()
