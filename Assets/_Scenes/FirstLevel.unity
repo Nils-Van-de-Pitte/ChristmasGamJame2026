@@ -133,7 +133,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4013185707486826652, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalScale.x
@@ -145,7 +145,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.71
+      value: -2.17
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -319,7 +319,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -5.46
+      value: -4.95
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -479,6 +479,7 @@ GameObject:
   - component: {fileID: 753028619}
   - component: {fileID: 753028620}
   - component: {fileID: 753028618}
+  - component: {fileID: 753028622}
   - component: {fileID: 753028621}
   m_Layer: 7
   m_Name: Player
@@ -516,10 +517,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.MovementController
   moveSpeed: 9
-  jumpForce: 10
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!50 &753028619
 Rigidbody2D:
   serializedVersion: 5
@@ -606,6 +603,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.InventoryController
   mistletoeCollection: []
+--- !u!114 &753028622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753028616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6364ba0b89c24c2096a87e40b1fabacf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.JumpController
+  jumpForce: 10
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 8
 --- !u!1 &796107203
 GameObject:
   m_ObjectHideFlags: 0
@@ -1083,7 +1096,7 @@ Transform:
   m_GameObject: {fileID: 1526108777}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.25, y: -2.5, z: 0}
+  m_LocalPosition: {x: -13.25, y: 1.75, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1136,7 +1149,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: 0.007860661}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1146,7 +1159,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 1, y: 2.493534}
   m_EdgeRadius: 0
 --- !u!1001 &1683520669
 PrefabInstance:
@@ -1162,7 +1175,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4013185707486826652, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalScale.x
@@ -1174,7 +1187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.71
+      value: 0.3399999
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1244,7 +1257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4013185707486826652, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalScale.x
@@ -1369,7 +1382,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4013185707486826652, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4157966971789326076, guid: cf55bad55c2db8e42b2c5ffc4b1aa11f, type: 3}
       propertyPath: m_LocalScale.x
