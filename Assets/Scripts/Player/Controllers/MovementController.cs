@@ -12,6 +12,7 @@ namespace Player.Controllers
         
         private InputReader _inputReader;
         private Rigidbody2D _rigidbody2D;
+        
         private void Awake()
         {
             _inputReader = GetComponent<InputReader>();
