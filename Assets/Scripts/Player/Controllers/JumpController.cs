@@ -1,10 +1,12 @@
 ﻿using System;
+using Player.Readers;
 using UnityEngine;
 
 namespace Player.Controllers
 {
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
+    [RequireComponent(typeof(InputReader))]
     public sealed class JumpController: MonoBehaviour
     {
         private const string GroundLayerNotSetMessage = "Ground Layer must be set";
@@ -17,6 +19,7 @@ namespace Player.Controllers
         [SerializeField] private LayerMask groundLayer;
         
         private Rigidbody2D _rb;
+        private InputReader _inputReader;
         
         private int _currentAmountOfJumps;
         private const int MaxAmountOfJumps = 2;
@@ -24,12 +27,13 @@ namespace Player.Controllers
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
+            _inputReader = GetComponent<InputReader>();
             if (groundLayer == 0) throw new ArgumentException(GroundLayerNotSetMessage);
         }
 
         private void Update()
         {
-            if (!Input.GetKeyDown(KeyCode.Space)) return;
+            if (!_inputReader.JumpIsPressed) return;
             Jump();
         }
 
