@@ -26,7 +26,7 @@ namespace Player.Controllers
 
         private void FixedUpdate()
         {
-            _rigidbody2D.linearVelocity = new Vector2(_inputReader.Move.x * moveSpeed, _inputReader.Move.y);
+            _rigidbody2D.linearVelocity = new Vector2(_inputReader.Move.x * moveSpeed, _rigidbody2D.linearVelocityY);
         }
     }
 }
