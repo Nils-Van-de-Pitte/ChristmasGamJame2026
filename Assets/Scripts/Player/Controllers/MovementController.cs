@@ -1,28 +1,32 @@
-﻿using UnityEngine;
+﻿using Player.Readers;
+using UnityEngine;
 
 namespace Player.Controllers
 {
     [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(InputReader))]
     public sealed class MovementController: MonoBehaviour
     {
         [Header("Movement Settings")]
         [SerializeField] [Min(0)] private float moveSpeed = 9f;
         
-        private Rigidbody2D _rb;
-
+        private InputReader _inputReader;
+        private Rigidbody2D _rigidbody2D;
+        
         private void Awake()
         {
-            _rb = GetComponent<Rigidbody2D>();
+            _inputReader = GetComponent<InputReader>();
+            _rigidbody2D = GetComponent<Rigidbody2D>();
         }
 
         private void Start()
         {
-            _rb.constraints = RigidbodyConstraints2D.FreezeRotation;
+            _rigidbody2D.constraints = RigidbodyConstraints2D.FreezeRotation;
         }
 
         private void FixedUpdate()
         {
-            _rb.linearVelocity = new Vector2(Input.GetAxis("Horizontal") * moveSpeed, _rb.linearVelocity.y);
+            _rigidbody2D.linearVelocity = new Vector2(_inputReader.Move.x * moveSpeed, _rigidbody2D.linearVelocityY);
         }
     }
 }

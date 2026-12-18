@@ -476,11 +476,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 753028617}
-  - component: {fileID: 753028619}
-  - component: {fileID: 753028620}
-  - component: {fileID: 753028618}
-  - component: {fileID: 753028622}
+  - component: {fileID: 753028624}
+  - component: {fileID: 753028625}
   - component: {fileID: 753028621}
+  - component: {fileID: 753028622}
+  - component: {fileID: 753028623}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -504,7 +504,32 @@ Transform:
   - {fileID: 935006759}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &753028618
+--- !u!114 &753028621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753028616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc443ddb089e4de8a0b6a51516cb9449, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.InventoryController
+  mistletoeCollection: []
+--- !u!114 &753028622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 753028616}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2551e33dae5409bafc56f6964a1dce3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.Readers.InputReader
+--- !u!114 &753028623
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -517,7 +542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.MovementController
   moveSpeed: 9
---- !u!50 &753028619
+--- !u!50 &753028624
 Rigidbody2D:
   serializedVersion: 5
   m_ObjectHideFlags: 0
@@ -532,7 +557,7 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 3
+  m_GravityScale: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -543,8 +568,8 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
---- !u!61 &753028620
+  m_Constraints: 0
+--- !u!61 &753028625
 BoxCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -578,7 +603,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.0014555454}
+  m_Offset: {x: 0, y: 0.00033307076}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -588,37 +613,8 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1.8470702}
+  m_Size: {x: 1, y: 1.8318496}
   m_EdgeRadius: 0
---- !u!114 &753028621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 753028616}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc443ddb089e4de8a0b6a51516cb9449, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.InventoryController
-  mistletoeCollection: []
---- !u!114 &753028622
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 753028616}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6364ba0b89c24c2096a87e40b1fabacf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.Controllers.JumpController
-  jumpForce: 10
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!1 &796107203
 GameObject:
   m_ObjectHideFlags: 0
@@ -1095,13 +1091,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1526108777}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -13.25, y: 1.75, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -13.17275, y: 1.86995, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 410592790}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1765102545}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1526108779
 MonoBehaviour:
@@ -1361,6 +1357,7 @@ Transform:
   - {fileID: 1737067174}
   - {fileID: 1497594688}
   - {fileID: 796107204}
+  - {fileID: 1526108778}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1922495939 stripped
@@ -1452,4 +1449,3 @@ SceneRoots:
   - {fileID: 1095614322}
   - {fileID: 753028617}
   - {fileID: 1765102545}
-  - {fileID: 1526108778}
