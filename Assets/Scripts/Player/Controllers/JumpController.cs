@@ -16,14 +16,10 @@ namespace Player.Controllers
         [Tooltip("How much force per second to jump.")]
         [SerializeField] [Min(0)] private float jumpForce = 10f;
         [Header("Wall Jump Settings")]
-        [Tooltip("How much force is applied when jumping away from the wall.")]
-        [SerializeField] [Min(0)] private float wallJumpForce = 10f;
-        [Tooltip("The angle the player is pushing away from the wall.")]
-        [SerializeField] [Min(0)] private float wallJumpAngle = 45f;
+        [SerializeField] private float slideSpeed = 1f;
         [Header("Layers")]
         [Tooltip("Layer used to detect what the ground is.")]
         [SerializeField] private LayerMask groundLayer;
-        [Tooltip("Layer used to detect what the wall is.")]
         [SerializeField] private LayerMask wallLayer;
         
         private Rigidbody2D _rb;
@@ -31,6 +27,7 @@ namespace Player.Controllers
         
         private int _currentAmountOfJumps;
         private const int MaxAmountOfJumps = 2;
+        private bool _isHanging;
         
         private void Awake()
         {
@@ -53,23 +50,16 @@ namespace Player.Controllers
 
         private void OnCollisionEnter2D(Collision2D other)
         {
-            if (other.gameObject.layer != LayerMask.NameToLayer(groundLayer.ToString()))
-            {
-                if (isOnWall(other))
-                {
-                    Debug.Log("Wall hit!");
-                    _rb.gravityScale = 0f;
-                }
-            }
+            if (!IsJumpResetLayer(other)) return;
             // Reset the jump amount when hitting a collider with the ground layer
             _currentAmountOfJumps = 0; 
         }
 
-        private void OnCollisionExit2D(Collision2D collision)
+        private void OnCollisionStay2D(Collision2D other)
         {
-            if (!isOnWall(collision)) return;
-            Debug.Log("Leaving wall!");
-            _rb.gravityScale = 3f;
+            if (!isOnWall(other)) return;
+            _rb.linearVelocity = new Vector2(_rb.linearVelocityX, Mathf.Clamp(
+                _rb.linearVelocityY, -slideSpeed, float.MaxValue));
         }
 
         /// <summary>
@@ -87,6 +77,12 @@ namespace Player.Controllers
         private bool isOnWall(Collision2D collision)
         {
             return collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
+        }
+
+        private bool IsJumpResetLayer(Collision2D collision)
+        {
+            return collision.gameObject.layer == LayerMask.NameToLayer(groundLayer.ToString()) 
+                   || collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
         }
     }
 }
