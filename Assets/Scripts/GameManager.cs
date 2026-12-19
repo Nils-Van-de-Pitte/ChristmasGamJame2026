@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-public sealed class GameController: MonoBehaviour
+public sealed class GameManager: MonoBehaviour
 {
     public GameObject gameOverUI;
 
