@@ -10,25 +10,36 @@ namespace Player.Controllers
     public sealed class JumpController: MonoBehaviour
     {
         private const string GroundLayerNotSetMessage = "Ground Layer must be set";
+        private const string WallLayerNotSetMessage = "Wall Layer must be set";
         
         [Header("Jump Settings")]
-        [Tooltip("How much force per second to jump")]
+        [Tooltip("How much force per second to jump.")]
         [SerializeField] [Min(0)] private float jumpForce = 10f;
+        [Header("Wall Jump Settings")]
+        [SerializeField] private float slideSpeed = 1f;
         [Header("Layers")]
-        [Tooltip("Layer used to detect what the ground is")]
+        [Tooltip("Layer used to detect what the ground is.")]
         [SerializeField] private LayerMask groundLayer;
+        [SerializeField] private LayerMask wallLayer;
         
         private Rigidbody2D _rb;
         private InputReader _inputReader;
         
         private int _currentAmountOfJumps;
         private const int MaxAmountOfJumps = 2;
+        private bool _isHanging;
         
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
             _inputReader = GetComponent<InputReader>();
             if (groundLayer == 0) throw new ArgumentException(GroundLayerNotSetMessage);
+            if (wallLayer == 0) throw new ArgumentException(WallLayerNotSetMessage);
+        }
+
+        private void Start()
+        {
+            _rb.gravityScale = 3f;
         }
 
         private void Update()
@@ -39,12 +50,18 @@ namespace Player.Controllers
 
         private void OnCollisionEnter2D(Collision2D other)
         {
-            if (other.gameObject.layer != LayerMask.NameToLayer(groundLayer.ToString())) return;
-            Debug.Log("Ground hit");
+            if (!IsJumpResetLayer(other)) return;
             // Reset the jump amount when hitting a collider with the ground layer
             _currentAmountOfJumps = 0; 
         }
-        
+
+        private void OnCollisionStay2D(Collision2D other)
+        {
+            if (!isOnWall(other)) return;
+            _rb.linearVelocity = new Vector2(_rb.linearVelocityX, Mathf.Clamp(
+                _rb.linearVelocityY, -slideSpeed, float.MaxValue));
+        }
+
         /// <summary>
         /// Launch the player object in the air by the amount of the jumpForce.
         /// This will also keep track of the amount of jump the player has done with a max of 2 before hitting the ground.
@@ -55,6 +72,17 @@ namespace Player.Controllers
             if (_currentAmountOfJumps >= MaxAmountOfJumps) return;
             _currentAmountOfJumps++;
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, jumpForce);
+        }
+
+        private bool isOnWall(Collision2D collision)
+        {
+            return collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
+        }
+
+        private bool IsJumpResetLayer(Collision2D collision)
+        {
+            return collision.gameObject.layer == LayerMask.NameToLayer(groundLayer.ToString()) 
+                   || collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
         }
     }
 }
