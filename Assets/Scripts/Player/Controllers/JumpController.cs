@@ -9,6 +9,9 @@ namespace Player.Controllers
     [RequireComponent(typeof(InputReader))]
     public sealed class JumpController: MonoBehaviour
     {
+        private static readonly int YVelocity = Animator.StringToHash("yVelocity");
+        private static readonly int IsJumping = Animator.StringToHash("IsJumping");
+
         private const string GroundLayerNotSetMessage = "Ground Layer must be set";
         private const string WallLayerNotSetMessage = "Wall Layer must be set";
         
@@ -21,6 +24,8 @@ namespace Player.Controllers
         [Tooltip("Layer used to detect what the ground is.")]
         [SerializeField] private LayerMask groundLayer;
         [SerializeField] private LayerMask wallLayer;
+        [Header("Animator Settings")]
+        [SerializeField] private Animator animator;
         
         private Rigidbody2D _rb;
         private InputReader _inputReader;
@@ -72,6 +77,8 @@ namespace Player.Controllers
             if (_currentAmountOfJumps >= MaxAmountOfJumps) return;
             _currentAmountOfJumps++;
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, jumpForce);
+            animator.SetFloat(YVelocity, Math.Abs(_rb.linearVelocity.y));
+            animator.SetBool(IsJumping, true);
         }
 
         private bool isOnWall(Collision2D collision)
@@ -81,8 +88,10 @@ namespace Player.Controllers
 
         private bool IsJumpResetLayer(Collision2D collision)
         {
-            return collision.gameObject.layer == LayerMask.NameToLayer(groundLayer.ToString()) 
-                   || collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
+            if (collision.gameObject.layer != LayerMask.NameToLayer(groundLayer.ToString())
+                && collision.gameObject.layer != LayerMask.NameToLayer(wallLayer.ToString())) return false;
+            animator.SetBool(IsJumping, false);
+            return true;
         }
     }
 }
