@@ -15,8 +15,9 @@ namespace UI
         {
             elapsedTime -= Time.deltaTime;
             timerText.text = elapsedTime.ToString("F0");
-            if (elapsedTime > 0 && !_timeExpired) return;
+            if (elapsedTime > 0.0f || _timeExpired) return;
             _timeExpired = true;
+            Debug.Log("Game Over");
             gameManager.GameOver();
         }
     }
