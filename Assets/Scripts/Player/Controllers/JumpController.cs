@@ -49,7 +49,9 @@ namespace Player.Controllers
 
         private void Update()
         {
+            animator.SetFloat(YVelocity, _rb.linearVelocityY);
             if (!_inputReader.JumpIsPressed) return;
+            if (_currentAmountOfJumps >= MaxAmountOfJumps) return;
             Jump();
         }
 
@@ -74,10 +76,8 @@ namespace Player.Controllers
         /// <remarks>The amount of jumps can be set using the MaxAmountOfJumps constant. Default is set to 2</remarks>
         private void Jump()
         {
-            if (_currentAmountOfJumps >= MaxAmountOfJumps) return;
             _currentAmountOfJumps++;
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, jumpForce);
-            animator.SetFloat(YVelocity, Math.Abs(_rb.linearVelocity.y));
             animator.SetBool(IsJumping, true);
         }
 
