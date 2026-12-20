@@ -11,6 +11,7 @@ namespace Player.Controllers
     {
         private static readonly int YVelocity = Animator.StringToHash("yVelocity");
         private static readonly int IsJumping = Animator.StringToHash("IsJumping");
+        private static readonly int IsOnWall = Animator.StringToHash("IsOnWall");
 
         private const string GroundLayerNotSetMessage = "Ground Layer must be set";
         private const string WallLayerNotSetMessage = "Wall Layer must be set";
@@ -59,7 +60,10 @@ namespace Player.Controllers
         {
             if (!IsJumpResetLayer(other)) return;
             // Reset the jump amount when hitting a collider with the ground layer
-            _currentAmountOfJumps = 0; 
+            _currentAmountOfJumps = 0;
+            if (!isOnWall(other)) return;
+            animator.SetBool(IsOnWall, true);
+            animator.SetBool(IsJumping, false);
         }
 
         private void OnCollisionStay2D(Collision2D other)
@@ -67,6 +71,13 @@ namespace Player.Controllers
             if (!isOnWall(other)) return;
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, Mathf.Clamp(
                 _rb.linearVelocityY, -slideSpeed, float.MaxValue));
+        }
+
+        private void OnCollisionExit2D(Collision2D other)
+        {
+            if (!isOnWall(other)) return;
+            animator.SetBool(IsOnWall, false);
+            animator.SetBool(IsJumping, true);
         }
 
         /// <summary>
@@ -83,7 +94,9 @@ namespace Player.Controllers
 
         private bool isOnWall(Collision2D collision)
         {
-            return collision.gameObject.layer == LayerMask.NameToLayer(wallLayer.ToString());
+            if (collision.gameObject.layer != LayerMask.NameToLayer(wallLayer.ToString())) return false;
+            animator.SetBool(IsOnWall, true);
+            return true;
         }
 
         private bool IsJumpResetLayer(Collision2D collision)
