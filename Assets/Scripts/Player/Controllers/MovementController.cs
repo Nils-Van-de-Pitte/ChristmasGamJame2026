@@ -13,6 +13,7 @@ namespace Player.Controllers
         [SerializeField] [Min(0)] private float moveSpeed = 9f;
         [SerializeField] private Animator animator;
         
+        private SpriteRenderer _renderer;
         private InputReader _inputReader;
         private Rigidbody2D _rigidbody2D;
         
@@ -20,6 +21,7 @@ namespace Player.Controllers
         {
             _inputReader = GetComponent<InputReader>();
             _rigidbody2D = GetComponent<Rigidbody2D>();
+            _renderer = GetComponent<SpriteRenderer>();
         }
 
         private void Start()
@@ -31,6 +33,7 @@ namespace Player.Controllers
         {
             _rigidbody2D.linearVelocity = new Vector2(_inputReader.Move.x * moveSpeed, _rigidbody2D.linearVelocityY);
             animator.SetFloat(XVelocity, Mathf.Abs(_rigidbody2D.linearVelocityX));
+            _renderer.flipX = _inputReader.Move.x > 0;
         }
     }
 }
