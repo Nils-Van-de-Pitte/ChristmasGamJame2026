@@ -7,6 +7,7 @@ namespace Player.Controllers
     [RequireComponent(typeof(Rigidbody2D))]
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(InputReader))]
+    [RequireComponent(typeof(AudioSource))]
     public sealed class JumpController: MonoBehaviour
     {
         private static readonly int YVelocity = Animator.StringToHash("yVelocity");
@@ -27,6 +28,8 @@ namespace Player.Controllers
         [SerializeField] private LayerMask wallLayer;
         [Header("Animator Settings")]
         [SerializeField] private Animator animator;
+        [Header("Sound Reader")]
+        [SerializeField] private AudioSource jumpAudioSource;
         
         private Rigidbody2D _rb;
         private InputReader _inputReader;
@@ -39,6 +42,7 @@ namespace Player.Controllers
         {
             _rb = GetComponent<Rigidbody2D>();
             _inputReader = GetComponent<InputReader>();
+            jumpAudioSource = GetComponent<AudioSource>();
             if (groundLayer == 0) throw new ArgumentException(GroundLayerNotSetMessage);
             if (wallLayer == 0) throw new ArgumentException(WallLayerNotSetMessage);
         }
@@ -87,6 +91,10 @@ namespace Player.Controllers
         /// <remarks>The amount of jumps can be set using the MaxAmountOfJumps constant. Default is set to 2</remarks>
         private void Jump()
         {
+            if (_currentAmountOfJumps == 1)
+            {
+                jumpAudioSource.Play();
+            }
             _currentAmountOfJumps++;
             _rb.linearVelocity = new Vector2(_rb.linearVelocityX, jumpForce);
             animator.SetBool(IsJumping, true);
