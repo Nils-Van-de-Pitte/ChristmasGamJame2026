@@ -1,3 +1,13 @@
-﻿fileFormatVersion: 2
+fileFormatVersion: 2
 guid: 3c93fa00af0f419ca391f7cdea84f9b4
-timeCreated: 1797446527
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mistletoeDeliveredDoorPrefab: {fileID: 7241526044286815821, guid: 3535761ac4bd2744689e85e1fde9fc31, type: 3}
+  - audioSource: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
