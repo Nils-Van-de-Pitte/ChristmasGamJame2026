@@ -7,7 +7,7 @@ namespace UI
     {
         [SerializeField] private TextMeshProUGUI timerText;
         [SerializeField] GameManager gameManager;
-        [SerializeField] float elapsedTime = 5;
+        [SerializeField] private float elapsedTime = 5f;
 
         private bool _timeExpired;
         
@@ -19,6 +19,11 @@ namespace UI
             _timeExpired = true;
             Debug.Log("Game Over");
             gameManager.GameOver();
+        }
+
+        public void DeductTime(float amount)
+        {
+            elapsedTime -= amount;
         }
     }
 }
