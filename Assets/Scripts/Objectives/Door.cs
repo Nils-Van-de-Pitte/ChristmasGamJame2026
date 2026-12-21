@@ -4,10 +4,18 @@ using UnityEngine;
 namespace Objectives
 {
     [RequireComponent(typeof(BoxCollider2D))]
+    [RequireComponent(typeof(AudioSource))]
     public sealed class Door: MonoBehaviour
     {
         [SerializeField] private GameObject mistletoeDeliveredDoorPrefab;
+        [SerializeField] private AudioSource audioSource;
+        
         private bool _isDelivered;
+
+        private void Awake()
+        {
+            audioSource = GetComponent<AudioSource>();
+        }
 
         private void OnTriggerEnter2D(Collider2D other)
         {
@@ -20,6 +28,7 @@ namespace Objectives
 
         private void SetActive()
         {
+            AudioSource.PlayClipAtPoint(audioSource.clip, transform.position);
             Instantiate(mistletoeDeliveredDoorPrefab, transform.position, transform.rotation);
             Destroy(gameObject);
         }
