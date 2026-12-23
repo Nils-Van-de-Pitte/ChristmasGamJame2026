@@ -1,4 +1,5 @@
 ﻿using Player.Controllers;
+using UI;
 using UnityEngine;
 
 namespace Objectives
@@ -9,6 +10,7 @@ namespace Objectives
     {
         [SerializeField] private GameObject mistletoeDeliveredDoorPrefab;
         [SerializeField] private AudioSource audioSource;
+        [SerializeField] private DoorCounter doorCounter;
         
         private bool _isDelivered;
 
@@ -24,6 +26,7 @@ namespace Objectives
             if (!inventoryController.HasMistletoe()) return;
             inventoryController.Deliver();
             SetActive();
+            doorCounter.AddAmount();
         }
 
         private void SetActive()
